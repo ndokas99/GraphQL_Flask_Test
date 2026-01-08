@@ -1,0 +1,53 @@
+schema {
+  query: Query
+  mutation: Mutations
+}
+
+type CourseObject {
+  Id: Int
+  name: String
+  code: String
+  users: [UserObject]
+}
+
+type CreateCourse {
+  course: CourseObject
+}
+
+type CreateUser {
+  user: UserObject
+}
+
+type DeleteCourse {
+  success: Boolean
+}
+
+type DeleteUser {
+  success: Boolean
+}
+
+type LoginUser {
+  token: String
+}
+
+type Mutations {
+  createUser(course: Int, password: String, role: String, username: String): CreateUser
+  deleteUser(userId: Int): DeleteUser
+  createCourse(code: String, name: String): CreateCourse
+  deleteCourse(Id: Int): DeleteCourse
+  loginUser(password: String, username: String): LoginUser
+}
+
+type Query {
+  getUsers: [UserObject]
+  getUser(userId: Int): UserObject
+  getCourses: [CourseObject]
+  getCourse(csId: Int): CourseObject
+}
+
+type UserObject {
+  Id: Int
+  username: String
+  role: String
+  course: Int
+}

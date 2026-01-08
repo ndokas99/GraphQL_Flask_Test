@@ -1,0 +1,17 @@
+GRAPHQL http://localhost:5000/graphql
+
+query request($varId: Int) {
+    getUser(userId: $varId){
+        ...UserField
+    }
+}
+
+fragment UserField on UserType {
+    id
+    name
+    age
+}
+
+{
+  "varId": 1
+}
